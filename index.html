@@ -233,7 +233,7 @@ function dl(name,html,type){const b=new Blob(['\ufeff'+html],{type});const a=doc
 function cardsHtml(list){return list.map((c,i)=>cardHTML(c,i,true)).join('')}
 let H2C,PX;
 function lib(url,g){return new Promise((res,rej)=>{if(window[g])return res();const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>rej();document.head.appendChild(s)})}
-async function pptOf(list,name){try{await lib('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','PptxGenJS')}catch(e){toast('تعذّر تحميل مكتبة PowerPoint، تأكدي من الاتصال بالإنترنت');return}
+async function pptOf(list,name){try{await lib('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','PptxGenJS')}catch(e){toast('تعذّر تحميل مكتبة PowerPoint، تأكدي من الاتصال بالإنترنت');return}
 const p=new PptxGenJS();p.rtlMode=true;p.layout='LAYOUT_WIDE';const col=pal()[0].slice(1);
 list.forEach(c=>{const d=cardData(c);const s=p.addSlide();s.addShape('rect',{x:0,y:0,w:13.33,h:1.2,fill:{color:col}});s.addText(d.t,{x:.5,y:.2,w:12.3,h:.8,fontSize:30,bold:true,color:'FFFFFF',align:'right',rtlMode:true});
 s.addText(d.b.map(x=>({text:x,options:{bullet:true,breakLine:true}})),{x:.7,y:1.6,w:12,h:5,fontSize:22,color:'1D2F33',align:'right',rtlMode:true,valign:'top'});
